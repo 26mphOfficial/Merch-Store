@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>26mph Merch — Mousepads &amp; Hoodies</title>
+  <!-- Load Inter font for clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#FFFFFF',
+            surface: '#FAF9FC',
+            subtle: '#F3F0FA',
+            line: '#E6E1F0',
+            ink: '#1B1824',
+            muted: '#5C576B',
+            btnPurple: '#D8C7FF',
+            btnPurpleHover: '#C5AEFA',
+          },
+          boxShadow: {
+            card: '0 6px 24px -6px rgba(27, 24, 36, 0.08)',
+            drawer: '-8px 0 32px rgba(27, 24, 36, 0.12)',
+            modal: '0 20px 50px -12px rgba(27, 24, 36, 0.2)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base storefront styles */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFFFF;
+      color: #1B1824;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      z-index: 0;
+    }
+
+    /* Full-bleed 1920x1080p custom background PNG layer controlled only in admin mode */
+    #customBackgroundLayer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      opacity: 0;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      will-change: opacity;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Lightweight liquid glass translucent gradient that fades out cleanly toward the bottom */
+    #customBackgroundLayer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transform: translateZ(0);
+      background:
+        radial-gradient(ellipse 120% 55% at 50% 0%, rgba(255, 255, 255, 0.72) 0%, rgba(250, 249, 252, 0.48) 55%, rgba(255, 255, 255, 0) 100%),
+        linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.68) 0%,
+          rgba(250, 249, 252, 0.44) 36%,
+          rgba(255, 255, 255, 0.14) 68%,
+          rgba(255, 255, 255, 0) 100%
+        );
+    }
+
+    #customBackgroundLayer.has-custom-bg {
+      opacity: 1;
+    }
+
+    /* 16:9 preview box in admin panel */
+    .bg-1080p-preview {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 180px;
+      border-radius: 0.75rem;
+      border: 1px solid #E6E1F0;
+      background-color: #FFFFFF;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Smooth drawer & modal reveal */
+    .panel-transition {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    /* Borderless brand logo container */
+    .logo-frame {
+      width: auto;
+      min-width: 220px;
+      max-width: 340px;
+      height: 76px;
+    }
+
+    @media (min-width: 640px) {
+      .logo-frame {
+        min-width: 250px;
+        max-width: 360px;
+        height: 84px;
+      }
+    }
+
+    .logo-frame img,
+    .logo-frame svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Product image hover zoom */
+    .product-zoom-img {
+      transform: translate3d(0, 0, 0) scale(1);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-image-frame:hover .product-zoom-img {
+      transform: translate3d(0, 0, 0) scale(1.14);
+    }
+
+    /* Customizable directional launch fade-in */
+    .launch-fade-target {
+      opacity: var(--launch-start-opacity, 0);
+      transform: translate3d(var(--launch-tx, 0px), var(--launch-ty, 16px), 0);
+      transition-property: opacity, transform;
+      transition-duration: var(--launch-duration, 650ms);
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .launch-fade-target.is-launched {
+      opacity: 1;
+      transform: translate3d(0px, 0px, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .product-zoom-img {
+        transition: none;
+      }
+      .product-image-frame:hover .product-zoom-img {
+        transform: none;
+      }
+      .launch-fade-target,
+      .launch-fade-target.is-launched {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink min-h-screen flex flex-col selection:bg-btnPurple selection:text-ink">
+  <!-- Full-viewport 1080p background image layer with liquid glass overlay -->
+  <div id="customBackgroundLayer" aria-hidden="true"></div>
+
+  <!-- Top Storefront Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-3">
+      <a href="#top" id="brandTrigger" onclick="handleBrandClick(event)" aria-label="26mph Home" class="flex items-center justify-center focus:outline-none select-none shrink-0">
+        <span id="brandLogoContainer" class="logo-frame flex items-center justify-center"></span>
+      </a>
+
+      <nav aria-label="Product Categories" class="hidden md:flex items-center bg-surface p-1 rounded-xl border border-line">
+        <button type="button" data-filter="All" onclick="setCategoryFilter('All')" class="category-tab px-4 py-1.5 rounded-lg text-sm font-semibold transition cursor-pointer">All</button>
+        <button type="button" data-filter="Mousepads" onclick="setCategoryFilter('Mousepads')" class="category-tab px-4 py-1.5 rounded-lg text-sm font-semibold transition cursor-pointer">Mousepads</button>
+        <button type="button" data-filter="Hoodies" onclick="setCategoryFilter('Hoodies')" class="category-tab px-4 py-1.5 rounded-lg text-sm font-semibold transition cursor-pointer">Hoodies</button>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="openCartBtn"
+          type="button"
+          onclick="openCartDrawer()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-btnPurple text-ink hover:bg-btnPurpleHover active:scale-[0.99] transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Cart</span>
+          <span id="cartCountBadge" class="ml-0.5 px-2 py-0.5 text-[11px] font-bold rounded-full bg-white text-ink leading-none">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="md:hidden border-t border-line bg-surface px-4 py-2 flex items-center justify-center gap-2">
+      <button type="button" data-filter="All" onclick="setCategoryFilter('All')" class="category-tab flex-1 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">All</button>
+      <button type="button" data-filter="Mousepads" onclick="setCategoryFilter('Mousepads')" class="category-tab flex-1 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Mousepads</button>
+      <button type="button" data-filter="Hoodies" onclick="setCategoryFilter('Hoodies')" class="category-tab flex-1 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Hoodies</button>
+    </div>
+  </header>
+
+  <!-- PIN-Protected Owner Admin Panel -->
+  <section id="ownerEditorPanel" class="hidden bg-surface border-b border-line">
+    <div id="ownerPanelContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-ink border border-line">
+            Owner Mode Active
+          </span>
+          <h2 class="text-base font-bold text-ink mt-1">Edit Site Text, Logo PNG, 1080p Background &amp; Products</h2>
+          <p class="text-xs text-muted">Changes save automatically in your browser. Default PIN is 2626.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openChangePinModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-btnPurple text-ink hover:bg-btnPurpleHover transition cursor-pointer">
+            Change PIN
+          </button>
+          <button type="button" onclick="resetAllSiteAndCatalog()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-btnPurple text-ink hover:bg-btnPurpleHover transition cursor-pointer">
+            Reset Defaults
+          </button>
+          <button type="button" onclick="lockOwnerMode()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-btnPurple text-ink hover:bg-btnPurpleHover transition cursor-pointer">
+            Lock
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 bg-white border border-line rounded-2xl p-4 shadow-card">
+        <div class="space-y-2.5 p-3 rounded-xl bg-surface">
+          <label class="block text-xs font-bold text-ink">Logo Image (PNG / JPG)</label>
+          <div class="flex flex-col gap-2.5">
+            <div id="ownerLogoPreview" class="logo-frame w-full max-w-full flex items-center justify-center"></div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <label class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-btnPurple hover:bg-btnPurpleHover text-ink text-xs font-semibold cursor-pointer transition">
+                <span>Upload Logo</span>
+                <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+              </label>
+              <button type="button" onclick="generateSamplePngLogo()" class="px-2.5 py-1.5 rounded-lg bg-btnPurple hover:bg-btnPurpleHover text-[11px] font-semibold text-ink cursor-pointer transition">
+                Create 26MPH PNG
+              </button>
+              <button type="button" onclick="clearCustomLogo()" class="px-2.5 py-1.5 rounded-lg bg-btnPurple hover:bg-btnPurpleHover text-[11px] font-semibold text-ink cursor-pointer transition">
+                Default Emblem
+              </button>
+            </div>
+          </div>
+          <input
+            id="editLogoUrl"
+            type="text"
+            placeholder="Paste image URL or data:image/..."
+            onchange="updateSiteTextField('logoUrl', this.value)"
+            class="w-full px-3 py-1.5 rounded-lg border border-line bg-white text-xs text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover"
+          />
+        </div>
+
+        <div class="space-y-2.5 p-3 rounded-xl bg-surface">
+          <div class="text-xs font-bold text-ink">Store &amp; Hero Text</div>
+          <div>
+            <label for="editBrandName" class="block text-[11px] font-medium text-muted mb-0.5">Store Title</label>
+            <input id="editBrandName" type="text" oninput="updateSiteTextField('brandName', this.value)" class="w-full px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover" />
+          </div>
+          <div>
+            <label for="editTagline" class="block text-[11px] font-medium text-muted mb-0.5">Short Tagline</label>
+            <input id="editTagline" type="text" oninput="updateSiteTextField('tagline', this.value)" class="w-full px-3 py-1.5 rounded-lg border border-line bg-white text-xs text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover" />
+          </div>
+          <div>
+            <label for="editHeroBadge" class="block text-[11px] font-medium text-muted mb-0.5">Hero Pill</label>
+            <input id="editHeroBadge" type="text" oninput="updateSiteTextField('heroBadge', this.value)" class="w-full px-3 py-1.5 rounded-lg border border-line bg-white text-xs text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover" />
+          </div>
+          <div>
+            <label for="editHeroTitle" class="block text-[11px] font-medium text-muted mb-0.5">Hero Title</label>
+            <input id="editHeroTitle" type="text" oninput="updateSiteTextField('heroTitle', this.value)" class="w-full px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover" />
+          </div>
+        </div>
+
+        <div class="space-y-2.5 p-3 rounded-xl bg-surface">
+          <div class="text-xs font-bold text-ink">Page &amp; Footer Text</div>
+          <div>
+            <label for="editHeroSubtitle" class="block text-[11px] font-medium text-muted mb-0.5">Hero Subtitle</label>
+            <input id="editHeroSubtitle" type="text" oninput="updateSiteTextField('heroSubtitle', this.value)" class="w-full px-3 py-1.5 rounded-lg border border-line bg-white text-xs text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover" />
+          </div>
+          <div>
+            <label for="editSectionTitle" class="block text-[11px] font-medium text-muted mb-0.5">Catalog Heading</label>
+            <input id="editSectionTitle" type="text" oninput="updateSiteTextField('sectionTitle', this.value)" class="w-full px-3 py-1.5 rounded-lg border border-line bg-white text-xs text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover" />
+          </div>
+          <div>
+            <label for="editPaymentNote" class="block text-[11px] font-medium text-muted mb-0.5">Payment Line</label>
+            <input id="editPaymentNote" type="text" oninput="updateSiteTextField('paymentNote', this.value)" class="w-full px-3 py-1.5 rounded-lg border border-line bg-white text-xs text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover" />
+          </div>
+          <div>
+            <label for="editFooterNote" class="block text-[11px] font-medium text-muted mb-0.5">Footer Line</label>
+            <input id="editFooterNote" type="text" oninput="updateSiteTextField('footerNote', this.value)" class="w-full px-3 py-1.5 rounded-lg border border-line bg-white text-xs text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover" />
+          </div>
+        </div>
+
+        <div class="space-y-2.5 p-3 rounded-xl bg-surface lg:col-span-3 border border-line">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-ink">Background Image (1920×1080p PNG — Admin Only)</div>
+              <p class="text-[11px] text-muted">Upload or render a 1920×1080p PNG background. Only configurable in the admin screen.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <label class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-btnPurple hover:bg-btnPurpleHover text-ink text-xs font-semibold cursor-pointer transition">
+                <span>Upload 1080p PNG</span>
+                <input type="file" accept="image/png,image/*" class="hidden" onchange="handleBackgroundUpload(event)" />
+              </label>
+              <button type="button" onclick="generate1080pPngBackground()" class="px-2.5 py-1.5 rounded-lg bg-btnPurple hover:bg-btnPurpleHover text-[11px] font-semibold text-ink cursor-pointer transition">
+                Create 1920×1080 PNG
+              </button>
+              <button type="button" onclick="clearCustomBackground()" class="px-2.5 py-1.5 rounded-lg bg-btnPurple hover:bg-btnPurpleHover text-[11px] font-semibold text-ink cursor-pointer transition">
+                Clear Background
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 pt-1 items-center">
+            <div id="ownerBackgroundPreview" class="bg-1080p-preview">
+              <span class="text-[11px] font-medium text-muted">Default clean light background (no 1080p PNG set)</span>
+            </div>
+            <div class="lg:col-span-2 space-y-2">
+              <label for="editBackgroundUrl" class="block text-[11px] font-medium text-muted">1920×1080p PNG URL or Data URI</label>
+              <input
+                id="editBackgroundUrl"
+                type="text"
+                placeholder="Paste 1920x1080 PNG URL or data:image/png;base64,..."
+                onchange="updateBackgroundImageUrl(this.value)"
+                class="w-full px-3 py-1.5 rounded-lg border border-line bg-white text-xs text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover"
+              />
+              <p id="backgroundResolutionStatus" class="text-[11px] font-medium text-muted">
+                Target resolution: 1920 × 1080 px (PNG). Uploaded images are rendered into a 1920×1080p PNG.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 p-3 rounded-xl bg-surface lg:col-span-3 border border-line">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-ink">Launch Fade-In Animation (Text &amp; Product Images)</div>
+              <p class="text-[11px] text-muted">Customize direction, offset distance, and duration on website launch.</p>
+            </div>
+            <button type="button" onclick="replayLaunchFadeAnimation()" class="px-3 py-1.5 rounded-lg bg-btnPurple hover:bg-btnPurpleHover text-xs font-semibold text-ink cursor-pointer transition">
+              Replay Launch Fade
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div>
+              <label for="editFadeDirection" class="block text-[11px] font-medium text-muted mb-0.5">Fade Direction</label>
+              <select
+                id="editFadeDirection"
+                onchange="updateFadeConfigField('direction', this.value)"
+                class="w-full px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover"
+              >
+                <option value="up">Fade In Up</option>
+                <option value="down">Fade In Down</option>
+                <option value="left">Fade In Left</option>
+                <option value="right">Fade In Right</option>
+                <option value="none">Fade Only (No Slide)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="editFadeDistance" class="block text-[11px] font-medium text-muted mb-0.5">Slide Distance (px)</label>
+              <input
+                id="editFadeDistance"
+                type="number"
+                min="0"
+                max="120"
+                step="2"
+                oninput="updateFadeConfigField('distance', this.value)"
+                class="w-full px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-mono text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover"
+              />
+            </div>
+
+            <div>
+              <label for="editFadeDuration" class="block text-[11px] font-medium text-muted mb-0.5">Duration (ms)</label>
+              <input
+                id="editFadeDuration"
+                type="number"
+                min="150"
+                max="3000"
+                step="50"
+                oninput="updateFadeConfigField('duration', this.value)"
+                class="w-full px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-mono text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Storefront Content -->
+  <main id="top" class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6 sm:pt-12 sm:pb-8">
+      <div class="bg-surface border border-line rounded-3xl p-6 sm:p-10 shadow-card flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="max-w-xl space-y-2.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-line text-xs font-semibold text-ink">
+            <span class="w-2 h-2 rounded-full bg-btnPurpleHover"></span>
+            <span id="heroBadgeText" class="launch-fade-target">Official 26mph merch store.</span>
+          </div>
+          <h1 id="heroTitleText" class="launch-fade-target text-2xl sm:text-4xl font-bold tracking-tight text-ink leading-tight">
+            Smooth mousepads and cozy hoodies.
+          </h1>
+          <p id="heroSubtitleText" class="launch-fade-target text-sm sm:text-base text-muted">
+            Pick your gear and check out fast.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onclick="setCategoryFilter('Mousepads'); document.getElementById('catalogHeading').scrollIntoView({ behavior: 'smooth' });"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-btnPurple text-ink hover:bg-btnPurpleHover transition cursor-pointer"
+          >
+            Shop Mousepads
+          </button>
+          <button
+            type="button"
+            onclick="setCategoryFilter('Hoodies'); document.getElementById('catalogHeading').scrollIntoView({ behavior: 'smooth' });"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-btnPurple text-ink hover:bg-btnPurpleHover transition cursor-pointer"
+          >
+            Shop Hoodies
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="catalogHeading" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+        <div>
+          <h2 id="catalogHeading" class="launch-fade-target text-lg sm:text-xl font-bold tracking-tight text-ink">
+            26mph Gear
+          </h2>
+          <p id="catalogSubcount" class="launch-fade-target text-xs sm:text-sm text-muted mt-0.5">
+            Showing 6 items.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-1.5 text-xs">
+          <button type="button" data-filter="All" onclick="setCategoryFilter('All')" class="category-pill px-3 py-1.5 rounded-full font-semibold transition cursor-pointer">All</button>
+          <button type="button" data-filter="Mousepads" onclick="setCategoryFilter('Mousepads')" class="category-pill px-3 py-1.5 rounded-full font-semibold transition cursor-pointer">Mousepads</button>
+          <button type="button" data-filter="Hoodies" onclick="setCategoryFilter('Hoodies')" class="category-pill px-3 py-1.5 rounded-full font-semibold transition cursor-pointer">Hoodies</button>
+        </div>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+  </main>
+
+  <footer class="bg-surface border-t border-line mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-muted">
+      <div class="space-y-1">
+        <div id="footerNoteText" class="launch-fade-target font-semibold text-ink">26mph Merch — Official 26mph merch store.</div>
+        <div id="paymentNoteText" class="launch-fade-target">Pay with card, Apple Pay, Google Pay, PayPal, or other options at checkout.</div>
+      </div>
+      <div class="text-xs text-muted font-medium">
+        © <span id="currentYear"></span> 26mph.
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+  <!-- Cart Backdrop & Drawer -->
+  <div id="cartBackdrop" onclick="closeCartDrawer()" class="fixed inset-0 z-40 bg-ink/30 backdrop-blur-[1px] hidden opacity-0 transition-opacity"></div>
+
+  <aside
+    id="cartDrawer"
+    aria-label="Shopping Cart"
+    class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white border-l border-line shadow-drawer translate-x-full panel-transition flex flex-col"
+  >
+    <div class="px-5 py-4 border-b border-line flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <h2 class="text-base font-bold text-ink">Your Cart</h2>
+        <span id="drawerItemCount" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-surface text-ink border border-line">0 items</span>
+      </div>
+      <button type="button" onclick="closeCartDrawer()" aria-label="Close cart" class="p-2 rounded-lg text-ink bg-btnPurple hover:bg-btnPurpleHover transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+    <div id="cartFooter" class="p-5 border-t border-line bg-surface space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex items-center justify-between text-muted">
+          <span>Subtotal</span>
+          <span id="cartSubtotal" class="font-medium text-ink">$0.00</span>
+        </div>
+        <div class="flex items-center justify-between text-muted">
+          <span>Shipping</span>
+          <span id="cartShipping" class="font-medium text-ink">$0.00</span>
+        </div>
+        <div class="flex items-center justify-between text-base font-bold text-ink pt-2 border-t border-line">
+          <span>Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+      </div>
+
+      <button
+        id="proceedCheckoutBtn"
+        type="button"
+        onclick="openCheckoutModal()"
+        disabled
+        class="w-full py-3 px-4 rounded-xl font-semibold text-sm bg-btnPurple text-ink hover:bg-btnPurpleHover disabled:bg-subtle disabled:text-muted disabled:cursor-not-allowed transition cursor-pointer"
+      >
+        Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div
+    id="checkoutModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkoutModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/35 backdrop-blur-[2px] overflow-y-auto"
+  >
+    <div class="bg-white border border-line rounded-3xl shadow-modal w-full max-w-2xl my-auto overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-surface">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-muted">26mph Checkout</span>
+          <h2 id="checkoutModalTitle" class="text-lg font-bold text-ink">Complete Your Order</h2>
+        </div>
+        <button type="button" onclick="closeCheckoutModal()" aria-label="Close checkout" class="p-2 rounded-lg text-ink bg-btnPurple hover:bg-btnPurpleHover transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="checkoutForm" onsubmit="submitCheckoutOrder(event)" class="p-6 space-y-6 max-h-[82vh] overflow-y-auto">
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold text-ink">1. Shipping Details</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="custName" class="block text-xs font-medium text-ink mb-1">Full Name *</label>
+              <input id="custName" type="text" required placeholder="Alex Rivera" class="w-full px-3.5 py-2 rounded-xl border border-line bg-white text-sm text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover" />
+            </div>
+            <div>
+              <label for="custEmail" class="block text-xs font-medium text-ink mb-1">Email *</label>
+              <input id="custEmail" type="email" required placeholder="alex@26mph.example" class="w-full px-3.5 py-2 rounded-xl border border-line bg-white text-sm text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover" />
+            </div>
+          </div>
+          <div>
+            <label for="custAddress" class="block text-xs font-medium text-ink mb-1">Address *</label>
+            <input id="custAddress" type="text" required placeholder="26 Speedway Way, Apt 4, Charlotte, NC" class="w-full px-3.5 py-2 rounded-xl border border-line bg-white text-sm text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover" />
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold text-ink">2. Payment Method</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-line hover:bg-surface cursor-pointer transition bg-white">
+              <input type="radio" name="paymentMethod" value="Credit / Debit Card" checked onchange="renderPaymentFields()" class="mt-1 accent-purple-500" />
+              <div>
+                <div class="text-sm font-semibold text-ink">Card</div>
+                <div class="text-xs text-muted">Visa, Mastercard, or Amex.</div>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-line hover:bg-surface cursor-pointer transition bg-white">
+              <input type="radio" name="paymentMethod" value="Apple Pay / Google Pay" onchange="renderPaymentFields()" class="mt-1 accent-purple-500" />
+              <div>
+                <div class="text-sm font-semibold text-ink">Apple Pay / Google Pay</div>
+                <div class="text-xs text-muted">Fast mobile wallet checkout.</div>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-line hover:bg-surface cursor-pointer transition bg-white">
+              <input type="radio" name="paymentMethod" value="PayPal / Digital Wallet" onchange="renderPaymentFields()" class="mt-1 accent-purple-500" />
+              <div>
+                <div class="text-sm font-semibold text-ink">PayPal / Wallet</div>
+                <div class="text-xs text-muted">Pay with your wallet account.</div>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-line hover:bg-surface cursor-pointer transition bg-white">
+              <input type="radio" name="paymentMethod" value="Cash / Bank / Gift Option" onchange="renderPaymentFields()" class="mt-1 accent-purple-500" />
+              <div>
+                <div class="text-sm font-semibold text-ink">Cash / Bank / Gift</div>
+                <div class="text-xs text-muted">Gift code, bank, or cash option.</div>
+              </div>
+            </label>
+          </div>
+          <div id="paymentDynamicFields" class="p-4 rounded-xl bg-surface border border-line space-y-3"></div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-surface border border-line space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted">
+            <span>Order Summary</span>
+            <span id="checkoutItemCount">0 items</span>
+          </div>
+          <div id="checkoutLineItems" class="space-y-1.5 text-sm pt-1"></div>
+          <div class="pt-2 border-t border-line flex items-center justify-between text-base font-bold text-ink">
+            <span>Total</span>
+            <span id="checkoutTotalAmount">$0.00</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeCheckoutModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-btnPurple text-ink hover:bg-btnPurpleHover transition cursor-pointer">Back</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-btnPurple text-ink hover:bg-btnPurpleHover transition cursor-pointer">Place Order</button>
+        </div>
+      </form>
+
+      <div id="checkoutConfirmation" class="hidden p-6 sm:p-8 space-y-5">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-btnPurple text-ink flex items-center justify-center font-bold text-lg shrink-0">✓</div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-muted">Order Confirmed</span>
+            <h3 class="text-xl font-bold text-ink">Your 26mph order is in.</h3>
+          </div>
+        </div>
+        <p class="text-sm text-muted">Order summary recorded below. No real charge was made.</p>
+        <div id="confirmationDetails" class="p-4 rounded-xl bg-surface border border-line space-y-2.5 text-sm"></div>
+        <div class="flex justify-end pt-2">
+          <button type="button" onclick="finishAndCloseConfirmation()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-btnPurple text-ink hover:bg-btnPurpleHover transition cursor-pointer">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN Modal -->
+  <div
+    id="pinModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pinModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/35 backdrop-blur-[2px]"
+  >
+    <div class="bg-white border border-line rounded-3xl shadow-modal w-full max-w-md overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-surface">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Owner Access</span>
+          <h2 id="pinModalTitle" class="text-base font-bold text-ink">Enter Owner PIN</h2>
+        </div>
+        <button type="button" onclick="closePinModal()" aria-label="Close PIN dialog" class="p-2 rounded-lg text-ink bg-btnPurple hover:bg-btnPurpleHover transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="unlockPinForm" onsubmit="verifyOwnerPin(event)" class="p-6 space-y-4">
+        <p class="text-xs sm:text-sm text-muted">
+          Enter your owner PIN to edit site text, upload a PNG logo, set a 1080p PNG background, and update products.
+        </p>
+        <div>
+          <label for="pinInput" class="block text-xs font-medium text-ink mb-1">PIN</label>
+          <input
+            id="pinInput"
+            type="password"
+            inputmode="numeric"
+            required
+            maxlength="8"
+            placeholder="••••"
+            class="w-full px-4 py-2.5 rounded-xl border border-line bg-white text-ink font-mono text-base tracking-widest focus:outline-none focus:ring-2 focus:ring-btnPurpleHover"
+          />
+          <p id="pinErrorMsg" class="hidden text-xs font-semibold text-red-600 mt-1.5">Wrong PIN. Try again.</p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closePinModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-btnPurple text-ink hover:bg-btnPurpleHover transition cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-btnPurple text-ink hover:bg-btnPurpleHover transition cursor-pointer">Unlock</button>
+        </div>
+      </form>
+
+      <form id="changePinForm" onsubmit="saveNewOwnerPin(event)" class="hidden p-6 space-y-4">
+        <p class="text-xs sm:text-sm text-muted">Set a new 4–8 digit owner PIN.</p>
+        <div>
+          <label for="currentPinInput" class="block text-xs font-medium text-ink mb-1">Current PIN</label>
+          <input id="currentPinInput" type="password" inputmode="numeric" required maxlength="8" placeholder="Current PIN" class="w-full px-3.5 py-2 rounded-xl border border-line bg-white text-ink font-mono text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-btnPurpleHover" />
+        </div>
+        <div>
+          <label for="newPinInput" class="block text-xs font-medium text-ink mb-1">New PIN (4–8 digits)</label>
+          <input id="newPinInput" type="password" inputmode="numeric" required minlength="4" maxlength="8" pattern="\d{4,8}" placeholder="New PIN" class="w-full px-3.5 py-2 rounded-xl border border-line bg-white text-ink font-mono text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-btnPurpleHover" />
+        </div>
+        <p id="changePinErrorMsg" class="hidden text-xs font-semibold text-red-600">Check your current PIN and enter a 4–8 digit new PIN.</p>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closePinModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-btnPurple text-ink hover:bg-btnPurpleHover transition cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-btnPurple text-ink hover:bg-btnPurpleHover transition cursor-pointer">Save PIN</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      PRODUCTS: 'mph26_storefront_products_v1',
+      SITE: 'mph26_storefront_site_v1',
+      PIN: 'mph26_storefront_owner_pin_v1',
+      UNLOCKED: 'mph26_storefront_owner_unlocked_v1',
+      CART: 'mph26_storefront_cart_v1',
+    };
+    const DEFAULT_OWNER_PIN = '2626';
+
+    const DEFAULT_SITE = {
+      brandName: '26mph Merch',
+      tagline: 'Official 26mph merch store.',
+      logoUrl: '',
+      backgroundUrl: '',
+      heroBadge: 'Official 26mph merch store.',
+      heroTitle: 'Smooth mousepads and cozy hoodies.',
+      heroSubtitle: 'Pick your gear and check out fast.',
+      sectionTitle: '26mph Gear',
+      paymentNote: 'Pay with card, Apple Pay, Google Pay, PayPal, or other options at checkout.',
+      footerNote: '26mph Merch — Official 26mph merch store.',
+      barBgColor: '#FFFFFF',
+      mobileBarBgColor: '#FAF9FC',
+      adminBarBgColor: '#FAF9FC',
+      cartBarBgColor: '#FFFFFF',
+      footerBarBgColor: '#FAF9FC',
+      fadeDirection: 'up',
+      fadeDistance: 18,
+      fadeDuration: 650,
+    };
+
+    function makeSvgDataUrl(svgString) {
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgString.trim());
+    }
+
+    const ARTWORK = {
+      padHorizon: makeSvgDataUrl(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+          <rect width="800" height="520" fill="#FAF5FF"/>
+          <rect x="44" y="44" width="712" height="432" rx="28" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="3"/>
+          <rect x="74" y="74" width="652" height="372" rx="18" fill="#F3E8FF" opacity="0.55"/>
+          <path d="M74 295 Q 240 220, 410 280 T 726 250" fill="none" stroke="#7C3AED" stroke-width="3"/>
+          <path d="M74 335 Q 250 260, 420 320 T 726 290" fill="none" stroke="#A855F7" stroke-width="2.2" opacity="0.7"/>
+          <circle cx="615" cy="145" r="30" fill="#8B5CF6"/>
+          <text x="105" y="128" font-family="Inter, sans-serif" font-size="16" font-weight="700" letter-spacing="2.5" fill="#4C1D95">26MPH DESKPAD</text>
+          <text x="105" y="152" font-family="Inter, sans-serif" font-size="13" fill="#6B21A8">Smooth glide surface.</text>
+        </svg>
+      `),
+      padAlabaster: makeSvgDataUrl(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+          <rect width="800" height="520" fill="#FAF5FF"/>
+          <rect x="44" y="44" width="712" height="432" rx="28" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="3"/>
+          <rect x="74" y="74" width="652" height="372" rx="18" fill="#FAF5FF"/>
+          <line x1="237" y1="74" x2="237" y2="446" stroke="#E9D5FF" stroke-width="2"/>
+          <line x1="400" y1="74" x2="400" y2="446" stroke="#E9D5FF" stroke-width="2"/>
+          <line x1="563" y1="74" x2="563" y2="446" stroke="#E9D5FF" stroke-width="2"/>
+          <rect x="130" y="165" width="540" height="190" rx="14" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5"/>
+          <circle cx="180" cy="215" r="10" fill="#8B5CF6"/>
+          <text x="205" y="220" font-family="Inter, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#4C1D95">26MPH CONTROL PAD</text>
+          <text x="180" y="265" font-family="Inter, sans-serif" font-size="13" fill="#6B7280">Steady control and stitched edges.</text>
+        </svg>
+      `),
+      padSlate: makeSvgDataUrl(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+          <rect width="800" height="520" fill="#FAF5FF"/>
+          <rect x="44" y="44" width="712" height="432" rx="28" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="3"/>
+          <rect x="74" y="74" width="652" height="372" rx="18" fill="#FFFFFF"/>
+          <circle cx="570" cy="260" r="115" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-dasharray="8 8"/>
+          <circle cx="570" cy="260" r="70" fill="#F3E8FF"/>
+          <text x="108" y="135" font-family="Inter, sans-serif" font-size="16" font-weight="700" letter-spacing="2.5" fill="#4C1D95">26MPH LILAC MAT</text>
+          <text x="108" y="162" font-family="Inter, sans-serif" font-size="13" fill="#6B7280">Clean desk look every day.</text>
+        </svg>
+      `),
+      hoodieChalk: makeSvgDataUrl(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+          <rect width="800" height="520" fill="#FAF5FF"/>
+          <rect x="44" y="44" width="712" height="432" rx="28" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="3"/>
+          <path d="M335 120 Q 400 165 465 120 L 555 180 L 520 245 L 480 220 L 480 415 L 320 415 L 320 220 L 280 245 L 245 180 Z" fill="#F3E8FF" stroke="#7C3AED" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M355 135 Q 400 180 445 135" fill="none" stroke="#7C3AED" stroke-width="2.5"/>
+          <line x1="382" y1="162" x2="382" y2="225" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="418" y1="162" x2="418" y2="225" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="80" y="96" font-family="Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="2.5" fill="#4C1D95">26MPH HOODIE</text>
+        </svg>
+      `),
+      hoodieOat: makeSvgDataUrl(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+          <rect width="800" height="520" fill="#FAF5FF"/>
+          <rect x="44" y="44" width="712" height="432" rx="28" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="3"/>
+          <path d="M330 125 Q 400 168 470 125 L 560 185 L 525 250 L 485 225 L 485 405 L 315 405 L 315 225 L 275 250 L 240 185 Z" fill="#FAF5FF" stroke="#6D28D9" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M350 138 Q 400 182 450 138" fill="none" stroke="#6D28D9" stroke-width="2.5"/>
+          <circle cx="400" cy="275" r="26" fill="#E9D5FF"/>
+          <text x="80" y="96" font-family="Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="2.5" fill="#4C1D95">SOFT FLEECE FIT</text>
+        </svg>
+      `),
+      hoodieGraphite: makeSvgDataUrl(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+          <rect width="800" height="520" fill="#FAF5FF"/>
+          <rect x="44" y="44" width="712" height="432" rx="28" fill="#FFFFFF" stroke="#E9D5FF" stroke-width="3"/>
+          <path d="M335 122 Q 400 166 465 122 L 558 182 L 522 248 L 482 222 L 482 412 L 318 412 L 318 222 L 278 248 L 242 182 Z" fill="#EDE9FE" stroke="#5B21B6" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M355 136 Q 400 180 445 136" fill="none" stroke="#5B21B6" stroke-width="2.5"/>
+          <line x1="350" y1="275" x2="450" y2="275" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/>
+          <text x="80" y="96" font-family="Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="2.5" fill="#4C1D95">COZY PULLOVER</text>
+        </svg>
+      `),
+    };
+
+    const DEFAULT_PRODUCTS = [
+      { id: 'pad-26mph-wave', category: 'Mousepads', name: '26mph Wave Deskpad', price: 30.0, image: ARTWORK.padHorizon, variants: ['XL', 'Large'], selectedVariant: 'XL' },
+      { id: 'pad-26mph-grid', category: 'Mousepads', name: '26mph Glide Mousepad', price: 25.0, image: ARTWORK.padAlabaster, variants: ['Standard', 'XL'], selectedVariant: 'Standard' },
+      { id: 'pad-26mph-lilac', category: 'Mousepads', name: '26mph Lilac Desk Mat', price: 28.0, image: ARTWORK.padSlate, variants: ['Standard', 'XL'], selectedVariant: 'Standard' },
+      { id: 'hoodie-26mph-classic', category: 'Hoodies', name: '26mph Classic Hoodie', price: 75.0, image: ARTWORK.hoodieChalk, variants: ['S', 'M', 'L', 'XL'], selectedVariant: 'L' },
+      { id: 'hoodie-26mph-soft', category: 'Hoodies', name: '26mph Soft Fleece Hoodie', price: 78.0, image: ARTWORK.hoodieOat, variants: ['S', 'M', 'L', 'XL'], selectedVariant: 'M' },
+      { id: 'hoodie-26mph-club', category: 'Hoodies', name: '26mph Club Hoodie', price: 80.0, image: ARTWORK.hoodieGraphite, variants: ['S', 'M', 'L', 'XL'], selectedVariant: 'L' },
+    ];
+
+    let products = [];
+    let siteConfig = structuredClone(DEFAULT_SITE);
+    let cart = [];
+    let activeCategory = 'All';
+    let isOwnerUnlocked = false;
+    let ownerPin = DEFAULT_OWNER_PIN;
+    let brandClickTimestamps = [];
+
+    function normalizeHexColor(value, fallback = '#FFFFFF') {
+      const raw = String(value ?? '').trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(raw)) return raw.toUpperCase();
+      if (/^#[0-9a-fA-F]{3}$/.test(raw)) {
+        const [, r, g, b] = raw;
+        return `#${r}${r}${g}${g}${b}${b}`.toUpperCase();
+      }
+      return fallback.toUpperCase();
+    }
+
+    const BAR_COLOR_SLOTS = [
+      {
+        key: 'barBgColor',
+        label: 'Top Header Bar',
+        defaultColor: '#FFFFFF',
+        pickerId: 'barColorPicker',
+        hexId: 'barColorHex',
+        apply: (color) => {
+          const headerEl = document.querySelector('header');
+          if (headerEl) headerEl.style.backgroundColor = color;
+        },
+      },
+      {
+        key: 'mobileBarBgColor',
+        label: 'Mobile Filter Bar',
+        defaultColor: '#FAF9FC',
+        pickerId: 'mobileBarColorPicker',
+        hexId: 'mobileBarColorHex',
+        apply: (color) => {
+          const mobileBar = document.querySelector('header > .md\\:hidden');
+          if (mobileBar) mobileBar.style.backgroundColor = color;
+        },
+      },
+      {
+        key: 'adminBarBgColor',
+        label: 'Admin Panel Bar',
+        defaultColor: '#FAF9FC',
+        pickerId: 'adminBarColorPicker',
+        hexId: 'adminBarColorHex',
+        apply: (color) => {
+          const adminPanel = document.getElementById('ownerEditorPanel');
+          if (adminPanel) adminPanel.style.backgroundColor = color;
+        },
+      },
+      {
+        key: 'cartBarBgColor',
+        label: 'Cart Bars',
+        defaultColor: '#FFFFFF',
+        pickerId: 'cartBarColorPicker',
+        hexId: 'cartBarColorHex',
+        apply: (color) => {
+          const cartHeader = document.querySelector('#cartDrawer > div:first-child');
+          const cartFooter = document.getElementById('cartFooter');
+          if (cartHeader) cartHeader.style.backgroundColor = color;
+          if (cartFooter) cartFooter.style.backgroundColor = color;
+        },
+      },
+      {
+        key: 'footerBarBgColor',
+        label: 'Footer Bar',
+        defaultColor: '#FAF9FC',
+        pickerId: 'footerBarColorPicker',
+        hexId: 'footerBarColorHex',
+        apply: (color) => {
+          const footerEl = document.querySelector('footer');
+          if (footerEl) footerEl.style.backgroundColor = color;
+        },
+      },
+    ];
+
+    function applyBarColors() {
+      BAR_COLOR_SLOTS.forEach((slot) => {
+        const chosenColor = normalizeHexColor(siteConfig[slot.key], slot.defaultColor);
+        siteConfig[slot.key] = chosenColor;
+        slot.apply(chosenColor);
+
+        const picker = document.getElementById(slot.pickerId);
+        const hexInput = document.getElementById(slot.hexId);
+        if (picker && document.activeElement !== picker) {
+          picker.value = chosenColor;
+        }
+        if (hexInput && document.activeElement !== hexInput) {
+          hexInput.value = chosenColor;
+        }
+      });
+    }
+
+    function updateBarColor(rawValue, slotKey = 'barBgColor') {
+      if (!ensureOwnerAuthorized()) return;
+      const slot = BAR_COLOR_SLOTS.find((item) => item.key === slotKey) || BAR_COLOR_SLOTS[0];
+      const trimmed = String(rawValue ?? '').trim();
+      const withHash = trimmed.startsWith('#') ? trimmed : `#${trimmed}`;
+      if (/^#[0-9a-fA-F]{6}$/.test(withHash) || /^#[0-9a-fA-F]{3}$/.test(withHash)) {
+        siteConfig[slot.key] = normalizeHexColor(withHash, slot.defaultColor);
+      } else {
+        siteConfig[slot.key] = slot.defaultColor;
+      }
+      saveSiteToStorage();
+      applyBarColors();
+    }
+
+    function resetBarColor(slotKey = null) {
+      if (!ensureOwnerAuthorized()) return;
+      if (slotKey) {
+        const slot = BAR_COLOR_SLOTS.find((item) => item.key === slotKey);
+        if (slot) siteConfig[slot.key] = slot.defaultColor;
+      } else {
+        BAR_COLOR_SLOTS.forEach((slot) => {
+          siteConfig[slot.key] = slot.defaultColor;
+        });
+      }
+      saveSiteToStorage();
+      applyBarColors();
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. INITIALIZATION & LOCAL STORAGE PERSISTENCE
+    // -----------------------------------------------------------------------
+    function loadState() {
+      try {
+        const savedPin = localStorage.getItem(STORAGE_KEYS.PIN);
+        ownerPin = savedPin && /^\d{4,8}$/.test(savedPin) ? savedPin : DEFAULT_OWNER_PIN;
+      } catch (err) {
+        ownerPin = DEFAULT_OWNER_PIN;
+      }
+
+      try {
+        isOwnerUnlocked = localStorage.getItem(STORAGE_KEYS.UNLOCKED) === 'true';
+      } catch (err) {
+        isOwnerUnlocked = false;
+      }
+
+      try {
+        const rawSite = localStorage.getItem(STORAGE_KEYS.SITE);
+        if (rawSite) {
+          siteConfig = { ...structuredClone(DEFAULT_SITE), ...JSON.parse(rawSite) };
+        }
+      } catch (err) {
+        siteConfig = structuredClone(DEFAULT_SITE);
+      }
+
+      try {
+        const rawProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+        if (rawProducts) {
+          const parsed = JSON.parse(rawProducts);
+          products = Array.isArray(parsed) && parsed.length > 0 ? parsed : structuredClone(DEFAULT_PRODUCTS);
+        } else {
+          products = structuredClone(DEFAULT_PRODUCTS);
+        }
+      } catch (err) {
+        products = structuredClone(DEFAULT_PRODUCTS);
+      }
+
+      try {
+        const rawCart = localStorage.getItem(STORAGE_KEYS.CART);
+        if (rawCart) {
+          const parsedCart = JSON.parse(rawCart);
+          if (Array.isArray(parsedCart)) cart = parsedCart;
+        }
+      } catch (err) {
+        cart = [];
+      }
+    }
+
+    function saveSiteToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SITE, JSON.stringify(siteConfig));
+      } catch (err) {
+        showToast('Could not save site settings (image may exceed browser storage).', 'error');
+      }
+    }
+
+    function saveProductsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+      } catch (err) {
+        showToast('Could not save products.', 'error');
+      }
+    }
+
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function saveUnlockState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.UNLOCKED, String(isOwnerUnlocked));
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function formatCurrency(amount) {
+      const num = Number(amount);
+      if (!Number.isFinite(num) || num < 0) return '$0.00';
+      return '$' + num.toFixed(2);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      const toneClasses =
+        type === 'error'
+          ? 'bg-ink text-white'
+          : type === 'success'
+          ? 'bg-surface text-ink border border-line'
+          : 'bg-white text-ink border border-line';
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-card text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all duration-200 ${toneClasses}`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        setTimeout(() => toast.remove(), 220);
+      }, 2500);
+    }
+
+    function createDefaultLogoSvgElement() {
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 0 340 96');
+      svg.setAttribute('aria-label', '26MPH');
+      svg.className.baseVal = 'w-full h-full object-contain';
+
+      const purpleBolt = document.createElementNS(svgNS, 'path');
+      purpleBolt.setAttribute('d', 'M58 14L26 52H48L38 84L76 44H53L66 14H58Z');
+      purpleBolt.setAttribute('fill', '#C5AEFA');
+      purpleBolt.setAttribute('stroke', '#1B1824');
+      purpleBolt.setAttribute('stroke-width', '4');
+      purpleBolt.setAttribute('stroke-linejoin', 'round');
+
+      const darkBolt = document.createElementNS(svgNS, 'path');
+      darkBolt.setAttribute('d', 'M52 10L20 48H42L32 80L70 40H47L60 10H52Z');
+      darkBolt.setAttribute('fill', '#1B1824');
+      darkBolt.setAttribute('stroke', '#1B1824');
+      darkBolt.setAttribute('stroke-width', '3.5');
+      darkBolt.setAttribute('stroke-linejoin', 'round');
+
+      const wordmark = document.createElementNS(svgNS, 'text');
+      wordmark.setAttribute('x', '92');
+      wordmark.setAttribute('y', '64');
+      wordmark.setAttribute('font-family', 'Inter, sans-serif');
+      wordmark.setAttribute('font-size', '42');
+      wordmark.setAttribute('font-weight', '800');
+      wordmark.setAttribute('letter-spacing', '-0.03em');
+      wordmark.setAttribute('fill', '#1B1824');
+      wordmark.textContent = '26MPH';
+
+      svg.appendChild(purpleBolt);
+      svg.appendChild(darkBolt);
+      svg.appendChild(wordmark);
+      return svg;
+    }
+
+    function populateLogoBox(targetEl) {
+      if (!targetEl) return;
+      targetEl.replaceChildren();
+
+      if (siteConfig.logoUrl && String(siteConfig.logoUrl).trim()) {
+        const img = document.createElement('img');
+        img.src = String(siteConfig.logoUrl).trim();
+        img.alt = '26MPH logo';
+        img.className = 'w-full h-full object-contain';
+        img.onerror = function () {
+          img.onerror = null;
+          targetEl.replaceChildren(createDefaultLogoSvgElement());
+        };
+        targetEl.appendChild(img);
+      } else {
+        targetEl.appendChild(createDefaultLogoSvgElement());
+      }
+    }
+
+    function renderLogoMark() {
+      populateLogoBox(document.getElementById('brandLogoContainer'));
+      populateLogoBox(document.getElementById('ownerLogoPreview'));
+    }
+
+    function renderBackgroundLayer() {
+      const layer = document.getElementById('customBackgroundLayer');
+      const preview = document.getElementById('ownerBackgroundPreview');
+      const urlInput = document.getElementById('editBackgroundUrl');
+      const statusEl = document.getElementById('backgroundResolutionStatus');
+
+      const bgUrl = siteConfig.backgroundUrl && String(siteConfig.backgroundUrl).trim();
+
+      if (layer) {
+        if (bgUrl) {
+          layer.style.backgroundImage = `url("${bgUrl.replace(/"/g, '%22')}")`;
+          layer.classList.add('has-custom-bg');
+        } else {
+          layer.style.backgroundImage = 'none';
+          layer.classList.remove('has-custom-bg');
+        }
+      }
+
+      if (preview) {
+        if (bgUrl) {
+          preview.style.backgroundImage = `url("${bgUrl.replace(/"/g, '%22')}")`;
+          preview.innerHTML = '';
+        } else {
+          preview.style.backgroundImage = 'none';
+          preview.innerHTML = '<span class="text-[11px] font-medium text-muted">Default clean light background (no 1080p PNG set)</span>';
+        }
+      }
+
+      if (urlInput && document.activeElement !== urlInput) {
+        urlInput.value = bgUrl || '';
+      }
+
+      if (statusEl) {
+        statusEl.textContent = bgUrl
+          ? 'Active: 1920 × 1080p background image applied.'
+          : 'Target resolution: 1920 × 1080 px (PNG). Uploaded images are rendered into a 1920×1080p PNG.';
+      }
+    }
+
+    function renderSiteText() {
+      document.title = `${siteConfig.brandName || '26mph Merch'} — Mousepads & Hoodies`;
+      const badgeEl = document.getElementById('heroBadgeText');
+      const titleEl = document.getElementById('heroTitleText');
+      const subtitleEl = document.getElementById('heroSubtitleText');
+      const sectionEl = document.getElementById('catalogHeading');
+      const payEl = document.getElementById('paymentNoteText');
+      const footEl = document.getElementById('footerNoteText');
+
+      if (badgeEl) badgeEl.textContent = siteConfig.heroBadge;
+      if (titleEl) titleEl.textContent = siteConfig.heroTitle;
+      if (subtitleEl) subtitleEl.textContent = siteConfig.heroSubtitle;
+      if (sectionEl) sectionEl.textContent = siteConfig.sectionTitle;
+      if (payEl) payEl.textContent = siteConfig.paymentNote;
+      if (footEl) footEl.textContent = siteConfig.footerNote;
+
+      renderLogoMark();
+      renderBackgroundLayer();
+      applyBarColors();
+      applyLaunchFadeSettings(false);
+
+      if (isOwnerUnlocked) {
+        const map = {
+          editLogoUrl: siteConfig.logoUrl,
+          editBackgroundUrl: siteConfig.backgroundUrl,
+          editBrandName: siteConfig.brandName,
+          editTagline: siteConfig.tagline,
+          editHeroBadge: siteConfig.heroBadge,
+          editHeroTitle: siteConfig.heroTitle,
+          editHeroSubtitle: siteConfig.heroSubtitle,
+          editSectionTitle: siteConfig.sectionTitle,
+          editPaymentNote: siteConfig.paymentNote,
+          editFooterNote: siteConfig.footerNote,
+          editFadeDirection: siteConfig.fadeDirection || 'up',
+          editFadeDistance: String(Number.isFinite(Number(siteConfig.fadeDistance)) ? siteConfig.fadeDistance : 18),
+          editFadeDuration: String(Number.isFinite(Number(siteConfig.fadeDuration)) ? siteConfig.fadeDuration : 650),
+        };
+        Object.entries(map).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el && document.activeElement !== el) {
+            el.value = val || '';
+          }
+        });
+      }
+    }
+
+    function computeLaunchOffsets(direction, distance) {
+      const dist = Math.max(0, Math.min(140, Number(distance) || 0));
+      switch (direction) {
+        case 'down':
+          return { tx: 0, ty: -dist };
+        case 'left':
+          return { tx: dist, ty: 0 };
+        case 'right':
+          return { tx: -dist, ty: 0 };
+        case 'none':
+          return { tx: 0, ty: 0 };
+        case 'up':
+        default:
+          return { tx: 0, ty: dist };
+      }
+    }
+
+    function applyLaunchFadeSettings(shouldReplay = true) {
+      const direction = siteConfig.fadeDirection || 'up';
+      const duration = Math.max(150, Math.min(3000, Number(siteConfig.fadeDuration) || 650));
+      const { tx, ty } = computeLaunchOffsets(direction, siteConfig.fadeDistance);
+
+      const targets = Array.from(document.querySelectorAll('.launch-fade-target'));
+      targets.forEach((el, index) => {
+        el.style.setProperty('--launch-tx', `${tx}px`);
+        el.style.setProperty('--launch-ty', `${ty}px`);
+        el.style.setProperty('--launch-duration', `${duration}ms`);
+        el.style.transitionDelay = `${Math.min(index * 45, 360)}ms`;
+      });
+
+      const prefersReduced =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReduced) {
+        targets.forEach((el) => el.classList.add('is-launched'));
+        return;
+      }
+
+      if (shouldReplay) {
+        targets.forEach((el) => {
+          el.classList.remove('is-launched');
+        });
+        void document.body.offsetWidth;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            targets.forEach((el) => el.classList.add('is-launched'));
+          });
+        });
+      } else {
+        targets.forEach((el) => el.classList.add('is-launched'));
+      }
+    }
+
+    function updateFadeConfigField(field, value) {
+      if (!ensureOwnerAuthorized()) return;
+      if (field === 'direction') {
+        siteConfig.fadeDirection = ['up', 'down', 'left', 'right', 'none'].includes(value) ? value : 'up';
+      } else if (field === 'distance') {
+        const num = parseInt(value, 10);
+        siteConfig.fadeDistance = Number.isFinite(num) ? Math.max(0, Math.min(120, num)) : 18;
+      } else if (field === 'duration') {
+        const ms = parseInt(value, 10);
+        siteConfig.fadeDuration = Number.isFinite(ms) ? Math.max(150, Math.min(3000, ms)) : 650;
+      }
+      saveSiteToStorage();
+      applyLaunchFadeSettings(true);
+    }
+
+    function replayLaunchFadeAnimation() {
+      if (!ensureOwnerAuthorized()) return;
+      applyLaunchFadeSettings(true);
+      showToast('Replayed launch fade animation.', 'info');
+    }
+
+    // Update active styling on desktop tabs and mobile/section category pills
+    function updateCategoryTabStyles() {
+      document.querySelectorAll('.category-tab').forEach((btn) => {
+        const isActive = btn.getAttribute('data-filter') === activeCategory;
+        btn.className = isActive
+          ? 'category-tab px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-btnPurple text-ink transition cursor-pointer'
+          : 'category-tab px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-transparent text-muted hover:text-ink transition cursor-pointer';
+      });
+
+      document.querySelectorAll('.category-pill').forEach((btn) => {
+        const isActive = btn.getAttribute('data-filter') === activeCategory;
+        btn.className = isActive
+          ? 'category-pill px-3 py-1.5 rounded-full bg-btnPurple text-ink font-semibold transition cursor-pointer'
+          : 'category-pill px-3 py-1.5 rounded-full bg-surface text-muted hover:text-ink font-semibold transition cursor-pointer';
+      });
+    }
+
+    // Filter the product catalog by category and refresh button states
+    function setCategoryFilter(category) {
+      activeCategory = category;
+      updateCategoryTabStyles();
+      renderCatalog();
+    }
+
+    function ensureOwnerPanelBarControl() {
+      const panel = document.getElementById('ownerEditorPanel');
+      if (!panel) return;
+      const grid = panel.querySelector('.grid');
+      if (!grid || document.getElementById('barColorCustomizerCard')) return;
+
+      const barCard = document.createElement('div');
+      barCard.id = 'barColorCustomizerCard';
+      barCard.className = 'space-y-3 p-3 rounded-xl bg-surface lg:col-span-3 border border-line';
+
+      const slotCardsHtml = BAR_COLOR_SLOTS.map((slot) => {
+        const currentColor = normalizeHexColor(siteConfig[slot.key], slot.defaultColor);
+        return `
+          <div class="rounded-xl border border-line bg-white p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-ink">${escapeHtml(slot.label)}</span>
+              <button
+                type="button"
+                onclick="resetBarColor('${slot.key}')"
+                class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-btnPurple hover:bg-btnPurpleHover text-ink cursor-pointer transition"
+              >
+                Reset
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input
+                id="${slot.pickerId}"
+                type="color"
+                value="${currentColor}"
+                aria-label="${escapeHtml(slot.label)} color picker"
+                oninput="updateBarColor(this.value, '${slot.key}')"
+                class="w-9 h-9 rounded-lg border border-line bg-white p-0.5 cursor-pointer shrink-0"
+              />
+              <input
+                id="${slot.hexId}"
+                type="text"
+                value="${currentColor}"
+                maxlength="7"
+                aria-label="${escapeHtml(slot.label)} hex color"
+                oninput="updateBarColor(this.value, '${slot.key}')"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-line bg-white text-xs font-mono uppercase text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover"
+              />
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      barCard.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-ink">Bar Colors</div>
+            <p class="text-[11px] text-muted">Customize the top header bar, mobile filter bar, admin bar, cart bars, and footer bar.</p>
+          </div>
+          <button
+            type="button"
+            onclick="resetBarColor()"
+            class="px-3 py-1.5 rounded-lg bg-btnPurple hover:bg-btnPurpleHover text-xs font-semibold text-ink cursor-pointer transition"
+          >
+            Reset All Bars
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-1">
+          ${slotCardsHtml}
+        </div>
+      `;
+
+      grid.appendChild(barCard);
+      applyBarColors();
+    }
+
+    function updateOwnerPanelUI() {
+      const panel = document.getElementById('ownerEditorPanel');
+      if (!panel) return;
+      if (isOwnerUnlocked) {
+        panel.classList.remove('hidden');
+        ensureOwnerPanelBarControl();
+        renderSiteText();
+      } else {
+        panel.classList.add('hidden');
+      }
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('productGrid');
+      const subcount = document.getElementById('catalogSubcount');
+      if (!grid) return;
+
+      const filtered =
+        activeCategory === 'All'
+          ? products
+          : products.filter((item) => item.category === activeCategory);
+
+      if (subcount) {
+        subcount.textContent =
+          activeCategory === 'All'
+            ? `Showing ${filtered.length} items.`
+            : `Showing ${filtered.length} ${activeCategory.toLowerCase()}.`;
+      }
+
+      grid.innerHTML = filtered
+        .map((product) => {
+          const safeId = escapeHtml(product.id);
+          const safeName = escapeHtml(product.name);
+          const safeCategory = escapeHtml(product.category);
+          const safeImage = escapeHtml(product.image);
+          const variants = Array.isArray(product.variants) && product.variants.length > 0
+            ? product.variants
+            : ['Standard'];
+          const currentVariant = variants.includes(product.selectedVariant)
+            ? product.selectedVariant
+            : variants[0];
+
+          const variantButtonsHtml = variants
+            .map((v) => {
+              const selected = v === currentVariant;
+              return `
+                <button
+                  type="button"
+                  onclick="selectProductVariant('${safeId}', '${escapeHtml(v)}')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                    selected ? 'bg-btnPurple text-ink' : 'bg-surface text-muted hover:text-ink'
+                  }"
+                >
+                  ${escapeHtml(v)}
+                </button>`;
+            })
+            .join('');
+
+          const ownerEditorHtml = isOwnerUnlocked
+            ? `
+              <div class="mt-4 pt-4 border-t border-line bg-surface -mx-5 -mb-5 p-4 rounded-b-3xl space-y-2.5">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-muted">Edit Item</div>
+                <div>
+                  <label class="block text-[11px] font-medium text-ink mb-0.5">Name</label>
+                  <input
+                    type="text"
+                    value="${safeName}"
+                    oninput="updateProductField('${safeId}', 'name', this.value)"
+                    class="w-full px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover"
+                  />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-ink mb-0.5">Price ($)</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value="${Number(product.price).toFixed(2)}"
+                    onchange="updateProductField('${safeId}', 'price', this.value)"
+                    class="w-full px-3 py-1.5 rounded-lg border border-line bg-white text-xs font-mono font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover"
+                  />
+                </div>
+                <div class="space-y-1.5">
+                  <label class="block text-[11px] font-medium text-ink">Image URL or File</label>
+                  <input
+                    type="text"
+                    value="${safeImage}"
+                    onchange="updateProductField('${safeId}', 'image', this.value)"
+                    class="w-full px-3 py-1.5 rounded-lg border border-line bg-white text-xs text-ink focus:outline-none focus:ring-2 focus:ring-btnPurpleHover"
+                  />
+                  <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-btnPurple hover:bg-btnPurpleHover text-[11px] font-semibold text-ink cursor-pointer transition">
+                    <span>Upload Image</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="handleProductImageUpload(event, '${safeId}')" />
+                  </label>
+                </div>
+              </div>`
+            : '';
+
+          return `
+            <article class="bg-white border border-line rounded-3xl shadow-card hover:translate-y-[-2px] transition flex flex-col overflow-hidden">
+              <div class="product-image-frame relative aspect-[16/10] bg-surface border-b border-line overflow-hidden">
+                <img
+                  src="${safeImage}"
+                  alt="${safeName}"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x520/FAF9FC/1B1824?text=${encodeURIComponent(product.name)}';"
+                  class="launch-fade-target product-zoom-img w-full h-full object-cover"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-ink border border-line">
+                  ${safeCategory}
+                </span>
+              </div>
+
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div class="space-y-3">
+                  <div class="flex items-start justify-between gap-3">
+                    <h3 class="launch-fade-target text-base font-bold text-ink leading-snug">${safeName}</h3>
+                    <span class="launch-fade-target text-base font-bold text-ink shrink-0">${formatCurrency(product.price)}</span>
+                  </div>
+
+                  <div class="flex flex-wrap gap-1.5">
+                    ${variantButtonsHtml}
+                  </div>
+                </div>
+
+                <div class="mt-5">
+                  <button
+                    type="button"
+                    onclick="addToCart('${safeId}')"
+                    class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-btnPurple text-ink hover:bg-btnPurpleHover active:scale-[0.99] transition cursor-pointer"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+
+                ${ownerEditorHtml}
+              </div>
+            </article>`;
+        })
+        .join('');
+
+      applyLaunchFadeSettings(false);
+    }
+
+    function triggerDiscreteOwnerPrompt() {
+      if (isOwnerUnlocked) {
+        const panel = document.getElementById('ownerEditorPanel');
+        if (panel) panel.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      openUnlockPinModal();
+    }
+
+    function handleBrandClick(e) {
+      if (e) e.preventDefault();
+      const now = Date.now();
+      brandClickTimestamps = brandClickTimestamps.filter((t) => now - t < 3000);
+      brandClickTimestamps.push(now);
+
+      if (brandClickTimestamps.length >= 5) {
+        brandClickTimestamps = [];
+        triggerDiscreteOwnerPrompt();
+      } else {
+        setCategoryFilter('All');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function checkUrlHashOwnerTrigger() {
+      if (window.location.hash && window.location.hash.toLowerCase() === '#owner') {
+        triggerDiscreteOwnerPrompt();
+      }
+    }
+
+    function openUnlockPinModal() {
+      document.getElementById('pinModalTitle').textContent = 'Enter Owner PIN';
+      document.getElementById('unlockPinForm').classList.remove('hidden');
+      document.getElementById('changePinForm').classList.add('hidden');
+      document.getElementById('pinErrorMsg').classList.add('hidden');
+      const pinInput = document.getElementById('pinInput');
+      pinInput.value = '';
+      openModalElement('pinModal');
+      setTimeout(() => pinInput.focus(), 50);
+    }
+
+    function openChangePinModal() {
+      if (!isOwnerUnlocked) return;
+      document.getElementById('pinModalTitle').textContent = 'Change Owner PIN';
+      document.getElementById('unlockPinForm').classList.add('hidden');
+      document.getElementById('changePinForm').classList.remove('hidden');
+      document.getElementById('changePinErrorMsg').classList.add('hidden');
+      document.getElementById('currentPinInput').value = '';
+      document.getElementById('newPinInput').value = '';
+      openModalElement('pinModal');
+      setTimeout(() => document.getElementById('currentPinInput').focus(), 50);
+    }
+
+    function closePinModal() {
+      closeModalElement('pinModal');
+    }
+
+    function verifyOwnerPin(event) {
+      event.preventDefault();
+      const entered = document.getElementById('pinInput').value.trim();
+      const errEl = document.getElementById('pinErrorMsg');
+
+      if (entered === ownerPin) {
+        isOwnerUnlocked = true;
+        saveUnlockState();
+        errEl.classList.add('hidden');
+        closePinModal();
+        updateOwnerPanelUI();
+        renderCatalog();
+        showToast('Owner mode unlocked.', 'success');
+      } else {
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function saveNewOwnerPin(event) {
+      event.preventDefault();
+      if (!isOwnerUnlocked) return;
+
+      const currentVal = document.getElementById('currentPinInput').value.trim();
+      const newVal = document.getElementById('newPinInput').value.trim();
+      const errEl = document.getElementById('changePinErrorMsg');
+
+      if (currentVal !== ownerPin || !/^\d{4,8}$/.test(newVal)) {
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      ownerPin = newVal;
+      try {
+        localStorage.setItem(STORAGE_KEYS.PIN, ownerPin);
+      } catch (err) {
+        // Ignore storage error
+      }
+
+      errEl.classList.add('hidden');
+      closePinModal();
+      showToast('PIN updated.', 'success');
+    }
+
+    function lockOwnerMode() {
+      isOwnerUnlocked = false;
+      saveUnlockState();
+      updateOwnerPanelUI();
+      renderCatalog();
+      if (window.location.hash.toLowerCase() === '#owner') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      showToast('Owner mode locked.', 'info');
+    }
+
+    function ensureOwnerAuthorized() {
+      if (!isOwnerUnlocked) {
+        showToast('Owner PIN required.', 'error');
+        return false;
+      }
+      return true;
+    }
+
+    function updateSiteTextField(key, value) {
+      if (!ensureOwnerAuthorized()) return;
+      siteConfig[key] = String(value ?? '');
+      saveSiteToStorage();
+      renderSiteText();
+    }
+
+    function handleLogoUpload(event) {
+      if (!ensureOwnerAuthorized()) return;
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('Choose a PNG or image file.', 'error');
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        showToast('Image must be under 2MB.', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (loadEvent) {
+        if (!ensureOwnerAuthorized()) return;
+        const result = loadEvent.target && loadEvent.target.result;
+        if (typeof result === 'string') {
+          updateSiteTextField('logoUrl', result);
+          showToast('Logo PNG updated.', 'success');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function generateSamplePngLogo() {
+      if (!ensureOwnerAuthorized()) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = 640;
+      canvas.height = 192;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      ctx.clearRect(0, 0, 640, 192);
+      ctx.fillStyle = '#C5AEFA';
+      ctx.strokeStyle = '#1B1824';
+      ctx.lineWidth = 7;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(116, 26);
+      ctx.lineTo(54, 102);
+      ctx.lineTo(96, 102);
+      ctx.lineTo(76, 166);
+      ctx.lineTo(150, 88);
+      ctx.lineTo(106, 88);
+      ctx.lineTo(132, 26);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#1B1824';
+      ctx.beginPath();
+      ctx.moveTo(106, 20);
+      ctx.lineTo(44, 96);
+      ctx.lineTo(86, 96);
+      ctx.lineTo(66, 160);
+      ctx.lineTo(140, 82);
+      ctx.lineTo(96, 82);
+      ctx.lineTo(122, 20);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#1B1824';
+      ctx.font = '800 78px Inter, Arial, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('26MPH', 178, 98);
+
+      updateSiteTextField('logoUrl', canvas.toDataURL('image/png'));
+      showToast('Generated wide 26MPH PNG logo.', 'success');
+    }
+
+    function clearCustomLogo() {
+      if (!ensureOwnerAuthorized()) return;
+      updateSiteTextField('logoUrl', '');
+      showToast('Reverted to 26MPH logo mark.', 'info');
+    }
+
+    function renderImageTo1080pPng(imgSrc, callback) {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1920;
+        canvas.height = 1080;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          callback(imgSrc, false);
+          return;
+        }
+
+        ctx.clearRect(0, 0, 1920, 1080);
+        const scale = Math.max(1920 / img.width, 1080 / img.height);
+        const drawW = img.width * scale;
+        const drawH = img.height * scale;
+        const offsetX = (1920 - drawW) / 2;
+        const offsetY = (1080 - drawH) / 2;
+        ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+        try {
+          callback(canvas.toDataURL('image/png'), true);
+        } catch (err) {
+          callback(imgSrc, false);
+        }
+      };
+      img.onerror = function () {
+        callback(imgSrc, false);
+      };
+      img.src = imgSrc;
+    }
+
+    function updateBackgroundImageUrl(rawUrl) {
+      if (!ensureOwnerAuthorized()) return;
+      const cleaned = String(rawUrl ?? '').trim();
+      if (!cleaned) {
+        updateSiteTextField('backgroundUrl', '');
+        return;
+      }
+
+      renderImageTo1080pPng(cleaned, function (finalUrl, converted) {
+        if (!ensureOwnerAuthorized()) return;
+        updateSiteTextField('backgroundUrl', finalUrl);
+        showToast(converted ? 'Saved 1920×1080p PNG background.' : 'Saved background URL.', converted ? 'success' : 'info');
+      });
+    }
+
+    function handleBackgroundUpload(event) {
+      if (!ensureOwnerAuthorized()) return;
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('Choose a PNG or image file.', 'error');
+        return;
+      }
+      if (file.size > 6 * 1024 * 1024) {
+        showToast('Background image must be under 6MB.', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (loadEvent) {
+        if (!ensureOwnerAuthorized()) return;
+        const dataUrl = loadEvent.target && loadEvent.target.result;
+        if (typeof dataUrl === 'string') {
+          renderImageTo1080pPng(dataUrl, function (png1080Url) {
+            if (!ensureOwnerAuthorized()) return;
+            updateSiteTextField('backgroundUrl', png1080Url);
+            showToast('1920×1080p PNG background uploaded.', 'success');
+          });
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function generate1080pPngBackground() {
+      if (!ensureOwnerAuthorized()) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = 1920;
+      canvas.height = 1080;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const grad = ctx.createLinearGradient(0, 0, 1920, 1080);
+      grad.addColorStop(0, '#FAF7FF');
+      grad.addColorStop(0.5, '#F3ECFF');
+      grad.addColorStop(1, '#FFFFFF');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1920, 1080);
+
+      ctx.fillStyle = 'rgba(216, 199, 255, 0.34)';
+      ctx.beginPath();
+      ctx.arc(1540, 260, 340, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(197, 174, 250, 0.22)';
+      ctx.beginPath();
+      ctx.arc(360, 860, 420, 0, Math.PI * 2);
+      ctx.fill();
+
+      updateSiteTextField('backgroundUrl', canvas.toDataURL('image/png'));
+      showToast('Created 1920×1080p PNG background.', 'success');
+    }
+
+    function clearCustomBackground() {
+      if (!ensureOwnerAuthorized()) return;
+      updateSiteTextField('backgroundUrl', '');
+      showToast('Cleared custom 1080p background.', 'info');
+    }
+
+    function updateProductField(productId, field, rawValue) {
+      if (!ensureOwnerAuthorized()) return;
+      const idx = products.findIndex((p) => p.id === productId);
+      if (idx === -1) return;
+
+      if (field === 'name') {
+        products[idx].name = String(rawValue ?? '').trim() || '26mph Item';
+        saveProductsToStorage();
+        cart.forEach((c) => {
+          if (c.productId === productId) c.name = products[idx].name;
+        });
+        saveCartToStorage();
+        renderCart();
+      } else if (field === 'price') {
+        const parsed = parseFloat(rawValue);
+        if (!Number.isFinite(parsed) || parsed < 0) {
+          showToast('Enter a valid price.', 'error');
+          renderCatalog();
+          return;
+        }
+        products[idx].price = Math.round(parsed * 100) / 100;
+        saveProductsToStorage();
+        cart.forEach((c) => {
+          if (c.productId === productId) c.price = products[idx].price;
+        });
+        saveCartToStorage();
+        renderCatalog();
+        renderCart();
+      } else if (field === 'image') {
+        const val = String(rawValue ?? '').trim();
+        if (!val) {
+          showToast('Image cannot be blank.', 'error');
+          renderCatalog();
+          return;
+        }
+        products[idx].image = val;
+        saveProductsToStorage();
+        cart.forEach((c) => {
+          if (c.productId === productId) c.image = products[idx].image;
+        });
+        saveCartToStorage();
+        renderCatalog();
+        renderCart();
+      }
+    }
+
+    function handleProductImageUpload(event, productId) {
+      if (!ensureOwnerAuthorized()) return;
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('Choose an image file.', 'error');
+        return;
+      }
+      if (file.size > 2.5 * 1024 * 1024) {
+        showToast('Image must be under 2.5MB.', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (loadEvent) {
+        if (!ensureOwnerAuthorized()) return;
+        const dataUrl = loadEvent.target && loadEvent.target.result;
+        if (typeof dataUrl === 'string') {
+          updateProductField(productId, 'image', dataUrl);
+          showToast('Product image updated.', 'success');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetAllSiteAndCatalog() {
+      if (!ensureOwnerAuthorized()) return;
+      siteConfig = structuredClone(DEFAULT_SITE);
+      products = structuredClone(DEFAULT_PRODUCTS);
+      saveSiteToStorage();
+      saveProductsToStorage();
+      renderSiteText();
+      renderCatalog();
+      applyLaunchFadeSettings(true);
+      showToast('Reset text, logo, 1080p background, animation, and products to defaults.', 'success');
+    }
+
+    function selectProductVariant(productId, variant) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+      product.selectedVariant = variant;
+      saveProductsToStorage();
+      renderCatalog();
+    }
+
+    function addToCart(productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const variant = product.selectedVariant || (product.variants && product.variants[0]) || 'Standard';
+      const existingIndex = cart.findIndex(
+        (item) => item.productId === product.id && item.variant === variant
+      );
+
+      if (existingIndex > -1) {
+        cart[existingIndex].qty += 1;
+        cart[existingIndex].name = product.name;
+        cart[existingIndex].price = Number(product.price);
+        cart[existingIndex].image = product.image;
+      } else {
+        cart.push({
+          key: `${product.id}__${variant}`,
+          productId: product.id,
+          name: product.name,
+          category: product.category,
+          variant,
+          price: Number(product.price),
+          image: product.image,
+          qty: 1,
+        });
+      }
+
+      saveCartToStorage();
+      renderCart();
+      showToast(`Added ${product.name} (${variant}).`, 'success');
+    }
+
+    function updateCartQty(itemKey, delta) {
+      const idx = cart.findIndex((i) => i.key === itemKey);
+      if (idx === -1) return;
+
+      const nextQty = cart[idx].qty + delta;
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else {
+        cart[idx].qty = nextQty;
+      }
+      saveCartToStorage();
+      renderCart();
+    }
+
+    function removeCartItem(itemKey) {
+      cart = cart.filter((i) => i.key !== itemKey);
+      saveCartToStorage();
+      renderCart();
+    }
+
+    function getCartTotals() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + Number(item.price) * item.qty, 0);
+      const shipping = subtotal === 0 ? 0 : 6.0;
+      const total = subtotal + shipping;
+      return { count, subtotal, shipping, total };
+    }
+
+    function renderCart() {
+      const { count, subtotal, shipping, total } = getCartTotals();
+
+      document.getElementById('cartCountBadge').textContent = String(count);
+      document.getElementById('drawerItemCount').textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+      document.getElementById('cartSubtotal').textContent = formatCurrency(subtotal);
+      document.getElementById('cartShipping').textContent = formatCurrency(shipping);
+      document.getElementById('cartTotal').textContent = formatCurrency(total);
+      document.getElementById('proceedCheckoutBtn').disabled = cart.length === 0;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (!container) return;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-14 px-4">
+            <p class="text-sm font-bold text-black">Your cart is empty.</p>
+            <p class="text-xs text-muted mt-1">Add a mousepad or hoodie to start.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = cart
+        .map((item) => {
+          const safeKey = escapeHtml(item.key);
+          const safeName = escapeHtml(item.name);
+          const safeVariant = escapeHtml(item.variant);
+          const safeImage = escapeHtml(item.image);
+          const lineTotal = Number(item.price) * item.qty;
+
+          return `
+            <div class="flex gap-3.5 p-3 rounded-2xl border border-line bg-surface">
+              <img
+                src="${safeImage}"
+                alt="${safeName}"
+                onerror="this.onerror=null;this.src='https://placehold.co/120x90/FAF9FC/1B1824?text=26mph';"
+                class="w-20 h-16 rounded-xl object-cover bg-white border border-line shrink-0"
+              />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="text-sm font-bold text-ink truncate">${safeName}</h4>
+                  <button
+                    type="button"
+                    onclick="removeCartItem('${safeKey}')"
+                    class="px-2 py-0.5 rounded-lg text-xs font-semibold text-ink bg-btnPurple hover:bg-btnPurpleHover transition cursor-pointer shrink-0"
+                  >
+                    Remove
+                  </button>
+                </div>
+                <p class="text-xs text-muted mt-0.5">${safeVariant}</p>
+                <div class="mt-2.5 flex items-center justify-between">
+                  <div class="inline-flex items-center rounded-lg border border-line bg-white overflow-hidden">
+                    <button type="button" onclick="updateCartQty('${safeKey}', -1)" class="w-7 h-7 flex items-center justify-center text-sm font-bold text-ink bg-btnPurple hover:bg-btnPurpleHover transition cursor-pointer">−</button>
+                    <span class="px-2.5 text-xs font-bold text-ink">${item.qty}</span>
+                    <button type="button" onclick="updateCartQty('${safeKey}', 1)" class="w-7 h-7 flex items-center justify-center text-sm font-bold text-ink bg-btnPurple hover:bg-btnPurpleHover transition cursor-pointer">+</button>
+                  </div>
+                  <span class="text-sm font-bold text-ink">${formatCurrency(lineTotal)}</span>
+                </div>
+              </div>
+            </div>`;
+        })
+        .join('');
+    }
+
+    function openCartDrawer() {
+      const backdrop = document.getElementById('cartBackdrop');
+      const drawer = document.getElementById('cartDrawer');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCartDrawer() {
+      const backdrop = document.getElementById('cartBackdrop');
+      const drawer = document.getElementById('cartDrawer');
+      backdrop.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 250);
+    }
+
+    function openModalElement(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModalElement(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openCheckoutModal() {
+      if (cart.length === 0) return;
+      closeCartDrawer();
+      document.getElementById('checkoutForm').classList.remove('hidden');
+      document.getElementById('checkoutConfirmation').classList.add('hidden');
+      renderPaymentFields();
+      renderCheckoutSummary();
+      openModalElement('checkoutModal');
+    }
+
+    function closeCheckoutModal() {
+      closeModalElement('checkoutModal');
+    }
+
+    function getSelectedPaymentMethod() {
+      const checked = document.querySelector('input[name="paymentMethod"]:checked');
+      return checked ? checked.value : 'Credit / Debit Card';
+    }
+
+    function renderPaymentFields() {
+      const method = getSelectedPaymentMethod();
+      const box = document.getElementById('paymentDynamicFields');
+      if (!box) return;
+
+      if (method === 'Credit / Debit Card') {
+        box.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label for="cardNumber" class="block text-xs font-medium text-zinc-700 mb-1">Card Number</label>
+              <input id="cardNumber" type="text" inputmode="numeric" required placeholder="4242 •••• •••• 4242" class="w-full px-3 py-2 rounded-lg border border-line bg-white text-sm font-mono text-zinc-900 focus:outline-none focus:border-violet-600" />
+            </div>
+            <div>
+              <label for="cardExpiry" class="block text-xs font-medium text-zinc-700 mb-1">Expiry &amp; CVC</label>
+              <input id="cardExpiry" type="text" required placeholder="08/28 • 123" class="w-full px-3 py-2 rounded-lg border border-line bg-white text-sm font-mono text-zinc-900 focus:outline-none focus:border-violet-600" />
+            </div>
+          </div>`;
+      } else if (method === 'Apple Pay / Google Pay') {
+        box.innerHTML = `
+          <div>
+            <label for="walletDeviceLabel" class="block text-xs font-medium text-zinc-700 mb-1">Wallet Email or Device</label>
+            <input id="walletDeviceLabel" type="text" required placeholder="name@icloud.com or Google Wallet" class="w-full px-3 py-2 rounded-lg border border-line bg-white text-sm text-zinc-900 focus:outline-none focus:border-violet-600" />
+          </div>`;
+      } else if (method === 'PayPal / Digital Wallet') {
+        box.innerHTML = `
+          <div>
+            <label for="paypalHandle" class="block text-xs font-medium text-zinc-700 mb-1">PayPal / Wallet Email</label>
+            <input id="paypalHandle" type="text" required placeholder="name@wallet.com" class="w-full px-3 py-2 rounded-lg border border-line bg-white text-sm text-zinc-900 focus:outline-none focus:border-violet-600" />
+          </div>`;
+      } else {
+        box.innerHTML = `
+          <div>
+            <label for="altPaymentNote" class="block text-xs font-medium text-zinc-700 mb-1">Gift Code, Bank Ref, or Note</label>
+            <input id="altPaymentNote" type="text" required placeholder="26MPH-GIFT or bank reference" class="w-full px-3 py-2 rounded-lg border border-line bg-white text-sm text-zinc-900 focus:outline-none focus:border-violet-600" />
+          </div>`;
+      }
+    }
+
+    function renderCheckoutSummary() {
+      const { count, total } = getCartTotals();
+      document.getElementById('checkoutItemCount').textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+      document.getElementById('checkoutTotalAmount').textContent = formatCurrency(total);
+      document.getElementById('checkoutLineItems').innerHTML = cart
+        .map(
+          (item) => `
+            <div class="flex items-center justify-between gap-2 text-zinc-700">
+              <span class="truncate">${escapeHtml(item.name)} <span class="text-muted">(${escapeHtml(item.variant)} × ${item.qty})</span></span>
+              <span class="font-semibold text-zinc-900 shrink-0">${formatCurrency(Number(item.price) * item.qty)}</span>
+            </div>`
+        )
+        .join('');
+    }
+
+    function submitCheckoutOrder(event) {
+      event.preventDefault();
+      if (cart.length === 0) return;
+
+      const custName = document.getElementById('custName').value.trim();
+      const custEmail = document.getElementById('custEmail').value.trim();
+      const custAddress = document.getElementById('custAddress').value.trim();
+      const paymentMethod = getSelectedPaymentMethod();
+      const { count, total } = getCartTotals();
+      const orderRef = '26MPH-' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('confirmationDetails').innerHTML = `
+        <div class="flex justify-between gap-2"><span class="text-muted">Order ID:</span><span class="font-mono font-bold text-ink">${escapeHtml(orderRef)}</span></div>
+        <div class="flex justify-between gap-2"><span class="text-muted">Name:</span><span class="font-medium text-ink">${escapeHtml(custName)}</span></div>
+        <div class="flex justify-between gap-2"><span class="text-muted">Email:</span><span class="font-medium text-ink">${escapeHtml(custEmail)}</span></div>
+        <div class="flex justify-between gap-2"><span class="text-muted">Address:</span><span class="font-medium text-ink text-right">${escapeHtml(custAddress)}</span></div>
+        <div class="flex justify-between gap-2"><span class="text-muted">Payment:</span><span class="font-semibold text-ink">${escapeHtml(paymentMethod)}</span></div>
+        <div class="pt-2 border-t border-line flex justify-between gap-2 text-base font-bold text-ink">
+          <span>Total (${count} ${count === 1 ? 'item' : 'items'}):</span>
+          <span>${formatCurrency(total)}</span>
+        </div>`;
+
+      cart = [];
+      saveCartToStorage();
+      renderCart();
+
+      document.getElementById('checkoutForm').classList.add('hidden');
+      document.getElementById('checkoutConfirmation').classList.remove('hidden');
+    }
+
+    function finishAndCloseConfirmation() {
+      document.getElementById('checkoutForm').reset();
+      closeCheckoutModal();
+      showToast('Order placed.', 'success');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.altKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
+        e.preventDefault();
+        triggerDiscreteOwnerPrompt();
+      }
+    });
+
+    window.addEventListener('hashchange', checkUrlHashOwnerTrigger);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      loadState();
+      updateCategoryTabStyles();
+      renderSiteText();
+      updateOwnerPanelUI();
+      renderCatalog();
+      renderCart();
+      applyBarColors();
+      applyLaunchFadeSettings(true);
+      checkUrlHashOwnerTrigger();
+    });
+  </script>
+</body>
+</html>
